@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON SWARM: OVERDRIVE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ui-open">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Top HUD -->
+  <div id="hud">
+    <div class="hud-row">
+      <div class="hud-group">
+        <div class="pill">
+          <span class="stat-label">HULL</span>
+          <div class="bar-wrap">
+            <div id="hp-fill" class="bar-fill hp-fill" style="width:100%"></div>
+            <div id="shield-fill" class="shield-overlay" style="width:100%"></div>
+          </div>
+          <span id="hp-text" class="stat-val">110/110</span>
+        </div>
+        <div class="pill">
+          <span id="lvl-text" class="stat-val" style="color:#22d3ee">LV 1</span>
+        </div>
+        <div id="combo-pill" class="pill combo-pill">
+          <span id="combo-text">3x COMBO</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="pill">
+          <span class="stat-label">TIME</span>
+          <span id="time-text" class="stat-val">0:00</span>
+          <span class="stat-label" style="margin-left:8px">CLEARED</span>
+          <span id="kills-text" class="stat-val" style="color:#34d399">0</span>
+        </div>
+        <button id="btn-sfx" class="icon-btn" type="button">🔊 SFX</button>
+        <button id="btn-music" class="icon-btn" type="button">🎵 Synth</button>
+        <button id="btn-shake" class="icon-btn" type="button">📳 Shake</button>
+        <button id="btn-pause" class="icon-btn" type="button">⏸</button>
+      </div>
+    </div>
+
+    <div class="xp-bar-track">
+      <div id="xp-fill" class="xp-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Boss HP Banner -->
+  <div id="boss-bar-wrap">
+    <div class="boss-title">
+      <span id="boss-name">⚠ THE PRISM WARDEN</span>
+      <span id="boss-hp-text">950 / 950</span>
+    </div>
+    <div class="boss-track">
+      <div id="boss-fill" class="boss-fill"></div>
+    </div>
+  </div>
+
+  <!-- Event Toast Banner -->
+  <div id="event-banner">VECTOR ONLINE</div>
+
+  <!-- Bottom Weapon Dock & Trackpad Hint -->
+  <div id="bottom-dock">
+    <div id="loadout-bar"></div>
+    <div id="control-hint">Trackpad Glide: Steer · Tap / Space: Phase Dash · Auto-Fire ON · Esc: Pause</div>
+  </div>
+
+  <!-- Title / Ship Select Overlay -->
+  <div id="title-overlay" class="overlay visible">
+    <div class="modal-card">
+      <h1 class="title-logo">NEON SWARM</h1>
+      <p id="best-line" class="subtitle">Glide your finger on the trackpad to steer — zero clicking needed. Auto-fires everything.</p>
+      <div id="ship-grid" class="ship-grid"></div>
+      <button id="btn-start" class="primary-btn" type="button">LAUNCH RUN ▶</button>
+      <div class="tips-row">
+        <span><span class="kbd">Trackpad</span> Glide to steer</span>
+        <span><span class="kbd">Tap</span> or <span class="kbd">Space</span> Phase Dash</span>
+        <span><span class="kbd">WASD</span> Optional keyboard</span>
+        <span><span class="kbd">1 2 3</span> Quick upgrade pick</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level-Up Upgrade Cards -->
+  <div id="levelup-overlay" class="overlay">
+    <div class="modal-card">
+      <h2 id="levelup-title" style="margin:0;font-size:24px;letter-spacing:0.06em;color:#22d3ee">LEVEL 2 — PICK AN UPGRADE</h2>
+      <p id="levelup-sub" class="subtitle" style="margin:6px 0 4px">Tap a card or press 1, 2, or 3</p>
+      <div id="upgrade-grid" class="upgrade-grid"></div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause-overlay" class="overlay">
+    <div class="modal-card" style="max-width:420px">
+      <h2 style="margin:0 0 8px;font-size:28px;color:#22d3ee">PAUSED</h2>
+      <p class="subtitle">Take a breather — the swarm will wait.</p>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button id="btn-resume" class="primary-btn" type="button">RESUME ▶</button>
+        <button id="btn-restart-pause" class="secondary-btn" type="button">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="gameover-overlay" class="overlay">
+    <div class="modal-card" style="max-width:560px">
+      <h2 style="margin:0;font-size:32px;color:#fb7185;letter-spacing:0.05em">RUN COMPLETE</h2>
+      <p id="gameover-sub" class="subtitle">Nice run!</p>
+      <div id="summary-stats" class="summary-stats"></div>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button id="btn-retry" class="primary-btn" type="button">PLAY AGAIN ▶</button>
+        <button id="btn-change-ship" class="secondary-btn" type="button">Switch Ship</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="grid.js"></script>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
